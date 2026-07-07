@@ -11,9 +11,15 @@ public class ProblemCommand implements Callable<Integer>  {
     @Parameters(index = "0", description = "Problem name")
     private String problemName;
 
+    private final ArchiveService archiveService;
+
+    public ProblemCommand(ArchiveService archiveService) {
+        this.archiveService = archiveService;
+    }
+
     @Override
     public Integer call() throws Exception {
-        ArchiveService.createProblem(problemName);
+        archiveService.createProblem(problemName);
         return 0;
     }
 }

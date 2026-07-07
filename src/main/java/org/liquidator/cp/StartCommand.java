@@ -12,9 +12,15 @@ public class StartCommand implements Callable<Integer>  {
     @Parameters
     private List<String> contest;
 
+    private final ArchiveService archiveService;
+
+    public StartCommand(ArchiveService archiveService) {
+        this.archiveService = archiveService;
+    }
+
     @Override
     public Integer call() throws Exception {
-        ArchiveService.startContest(contest);
+        archiveService.startContest(contest);
         return 0;
     }
 }
