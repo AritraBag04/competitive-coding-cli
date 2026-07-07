@@ -7,7 +7,7 @@ import org.liquidator.state.StateRepository;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 
-@Command(name = "cp", mixinStandardHelpOptions = true, version = "cp 1.0",
+@Command(name = "cpcli", mixinStandardHelpOptions = true, version = "cp 1.0",
         description = "Creates the directories to archive for competitive coding")
 public class CompetitiveProgrammingCLI {
 
