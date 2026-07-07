@@ -1,0 +1,20 @@
+package org.liquidator.cp;
+
+import org.liquidator.service.ArchiveService;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Parameters;
+
+import java.util.List;
+import java.util.concurrent.Callable;
+
+@Command(name = "start", description = "Start creating the contest and required directories")
+public class StartCommand implements Callable<Integer>  {
+    @Parameters
+    private List<String> contest;
+
+    @Override
+    public Integer call() throws Exception {
+        ArchiveService.startContest(contest);
+        return 0;
+    }
+}
